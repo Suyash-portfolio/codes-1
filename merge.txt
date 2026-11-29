@@ -1,96 +1,72 @@
 
 #include <iostream>
-#include <vector>
 using namespace std;
 
-// Display array
-void display(vector<int> a) {
-    for (int x : a)
-        cout << x << " ";
-    cout << endl;
-}
+int comparisons = 0;
+int a[100], temp[100];
 
-// Merge two sorted parts
-void merge(vector<int>& a, int low, int mid, int high,
-           int& comparisons) {
-
-    vector<int> temp;
+void merge(int low, int mid, int high)
+{
     int i = low;
     int j = mid + 1;
+    int k = low;
 
-    cout << "\nMerging: ";
-    for (int k = low; k <= mid; k++)
-        cout << a[k] << " ";
-
-    cout << "and ";
-    for (int k = mid + 1; k <= high; k++)
-        cout << a[k] << " ";
-
-    cout << endl;
-
-    while (i <= mid && j <= high) {
+    while (i <= mid && j <= high)
+    {
         comparisons++;
 
-        if (a[i] <= a[j]) {
-            temp.push_back(a[i]);
-            i++;
-        } else {
-            temp.push_back(a[j]);
-            j++;
-        }
+        if (a[i] < a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
     }
 
-    while (i <= mid) {
-        temp.push_back(a[i]);
-        i++;
-    }
+    while (i <= mid)
+        temp[k++] = a[i++];
 
-    while (j <= high) {
-        temp.push_back(a[j]);
-        j++;
-    }
+    while (j <= high)
+        temp[k++] = a[j++];
 
-    for (int k = 0; k < temp.size(); k++)
-        a[low + k] = temp[k];
+    for (i = low; i <= high; i++)
+        a[i] = temp[i];
 
-    cout << "After merging: ";
-    for (int k = low; k <= high; k++)
-        cout << a[k] << " ";
+    cout << "Merging: ";
+    for (i = low; i <= high; i++)
+        cout << a[i] << " ";
     cout << endl;
 }
 
-// Merge Sort function
-void mergeSort(vector<int>& a, int low, int high,
-               int& comparisons) {
-
-    if (low < high) {
+void mergeSort(int low, int high)
+{
+    if (low < high)
+    {
         int mid = (low + high) / 2;
 
-        cout << "\nSplitting: ";
-        for (int i = low; i <= high; i++)
-            cout << a[i] << " ";
-        cout << endl;
+        mergeSort(low, mid);
+        mergeSort(mid + 1, high);
 
-        mergeSort(a, low, mid, comparisons);
-        mergeSort(a, mid + 1, high, comparisons);
-
-        merge(a, low, mid, high, comparisons);
+        merge(low, mid, high);
     }
 }
 
-int main() {
+int main()
+{
+    int n = 7;
 
-    vector<int> a = {38, 27, 43, 3, 9, 82, 10};
+    int arr[] = {38, 27, 43, 3, 9, 82, 10};
 
-    int comparisons = 0;
+    for (int i = 0; i < n; i++)
+        a[i] = arr[i];
 
     cout << "Original Array: ";
-    display(a);
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
 
-    mergeSort(a, 0, a.size() - 1, comparisons);
+    mergeSort(0, n - 1);
 
     cout << "\nSorted Array: ";
-    display(a);
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
 
     cout << "\nTotal Comparisons: " << comparisons;
 
