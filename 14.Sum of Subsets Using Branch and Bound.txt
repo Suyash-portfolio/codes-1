@@ -1,0 +1,80 @@
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int a[100], subset[100], suffix[101];
+bool found = false;
+
+// Sum of Subsets using Branch and Bound
+void sumOfSubsets(int index, int sum, int target,
+                  int n, int size)
+{
+    // If target sum is found
+    if (sum == target)
+    {
+        cout << "{ ";
+
+        for (int i = 0; i < size; i++)
+            cout << subset[i] << " ";
+
+        cout << "}" << endl;
+
+        found = true;
+        return;
+    }
+
+    // Pruning conditions
+    if (index == n || sum > target ||
+        sum + suffix[index] < target)
+        return;
+
+    // Include current element
+    if (sum + a[index] <= target)
+    {
+        subset[size] = a[index];
+
+        sumOfSubsets(index + 1,
+                     sum + a[index],
+                     target, n, size + 1);
+    }
+
+    // Exclude current element
+    sumOfSubsets(index + 1,
+                 sum, target, n, size);
+}
+
+int main()
+{
+    int n, target;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter target sum: ";
+    cin >> target;
+
+    // Sort elements in ascending order
+    sort(a, a + n);
+
+    // Calculate remaining sums
+    suffix[n] = 0;
+
+    for (int i = n - 1; i >= 0; i--)
+        suffix[i] = a[i] + suffix[i + 1];
+
+    cout << "\nSubsets with sum "
+         << target << ":\n";
+
+    sumOfSubsets(0, 0, target, n, 0);
+
+    if (!found)
+        cout << "No subset found.";
+
+    return 0;
+}

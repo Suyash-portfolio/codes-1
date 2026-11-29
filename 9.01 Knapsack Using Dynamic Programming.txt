@@ -1,0 +1,86 @@
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n = 5;
+    int capacity = 10;
+
+    int weight[5] = {2, 3, 4, 5, 6};
+    int profit[5] = {20, 30, 40, 50, 60};
+
+    int dp[6][11];
+
+    // Initialize first row and column
+    for (int i = 0; i <= n; i++)
+    {
+        for (int w = 0; w <= capacity; w++)
+        {
+            if (i == 0 || w == 0)
+                dp[i][w] = 0;
+
+            else if (weight[i - 1] <= w)
+            {
+                int take = profit[i - 1] +
+                           dp[i - 1][w - weight[i - 1]];
+
+                int notTake = dp[i - 1][w];
+
+                if (take > notTake)
+                    dp[i][w] = take;
+                else
+                    dp[i][w] = notTake;
+            }
+            else
+            {
+                dp[i][w] = dp[i - 1][w];
+            }
+        }
+    }
+
+    // Display DP table
+    cout << "DP Table:\n\n";
+
+    for (int i = 0; i <= n; i++)
+    {
+        for (int w = 0; w <= capacity; w++)
+        {
+            cout << dp[i][w] << "\t";
+        }
+        cout << endl;
+    }
+
+    // Backtracking to find selected items
+    int w = capacity;
+    int selected[5];
+    int count = 0;
+
+    int totalWeight = 0;
+    int totalProfit = 0;
+
+    for (int i = n; i > 0; i--)
+    {
+        if (dp[i][w] != dp[i - 1][w])
+        {
+            selected[count] = i;
+            count++;
+
+            totalWeight += weight[i - 1];
+            totalProfit += profit[i - 1];
+
+            w = w - weight[i - 1];
+        }
+    }
+
+    // Display selected items in original order
+    cout << "\nSelected Items: ";
+
+    for (int i = count - 1; i >= 0; i--)
+        cout << "Item " << selected[i] << " ";
+
+    cout << "\nTotal Weight = " << totalWeight;
+    cout << "\nMaximum Profit = " << totalProfit;
+
+    return 0;
+}

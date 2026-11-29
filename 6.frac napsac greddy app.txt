@@ -1,0 +1,78 @@
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n = 3;
+    int value[3] = {60, 100, 120};
+    int weight[3] = {10, 20, 30};
+    float ratio[3];
+
+    int capacity = 50;
+    float totalValue = 0;
+
+    // Calculate value-to-weight ratio
+    for (int i = 0; i < n; i++)
+    {
+        ratio[i] = (float)value[i] / weight[i];
+    }
+
+    // Sort items in descending order of ratio
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (ratio[j] < ratio[j + 1])
+            {
+                float temp = ratio[j];
+                ratio[j] = ratio[j + 1];
+                ratio[j + 1] = temp;
+
+                int t = value[j];
+                value[j] = value[j + 1];
+                value[j + 1] = t;
+
+                t = weight[j];
+                weight[j] = weight[j + 1];
+                weight[j + 1] = t;
+            }
+        }
+    }
+
+    cout << "Item Ratios:\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << ratio[i] << endl;
+    }
+
+    // Select items using Greedy Approach
+    for (int i = 0; i < n; i++)
+    {
+        if (weight[i] <= capacity)
+        {
+            totalValue = totalValue + value[i];
+            capacity = capacity - weight[i];
+
+            cout << "Full item selected, Weight = "
+                 << weight[i] << endl;
+        }
+        else
+        {
+            float fraction = (float)capacity / weight[i];
+
+            totalValue = totalValue + value[i] * fraction;
+
+            cout << "Fraction of item selected = "
+                 << fraction << endl;
+
+            capacity = 0;
+            break;
+        }
+    }
+
+    cout << "\nMaximum Value = " << totalValue;
+
+    return 0;
+}
