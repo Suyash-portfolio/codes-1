@@ -1,0 +1,87 @@
+
+#include <iostream>
+using namespace std;
+
+// Iterative Binary Search
+int binarySearch(int a[], int n, int key, int &count)
+{
+    int low = 0, high = n - 1;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        count++;
+
+        cout << "Low = " << low
+             << " Mid = " << mid
+             << " High = " << high
+             << " Value = " << a[mid] << endl;
+
+        if (a[mid] == key)
+            return mid;
+
+        else if (key < a[mid])
+            high = mid - 1;
+
+        else
+            low = mid + 1;
+    }
+
+    return -1;
+}
+
+// Recursive Binary Search
+int recursiveSearch(int a[], int low, int high,
+                    int key, int &count)
+{
+    if (low > high)
+        return -1;
+
+    int mid = (low + high) / 2;
+    count++;
+
+    if (a[mid] == key)
+        return mid;
+
+    else if (key < a[mid])
+        return recursiveSearch(a, low, mid - 1, key, count);
+
+    else
+        return recursiveSearch(a, mid + 1, high, key, count);
+}
+
+int main()
+{
+    int a[9] = {2, 5, 8, 12, 16, 23, 38, 56, 72};
+    int count, result;
+
+    cout << "Search for 23\n";
+
+    count = 0;
+    result = binarySearch(a, 9, 23, count);
+
+    cout << "Result: " << result << endl;
+    cout << "Comparisons: " << count << endl;
+
+    cout << "\nSearch for 40\n";
+
+    count = 0;
+    result = binarySearch(a, 9, 40, count);
+
+    cout << "Result: " << result << endl;
+    cout << "Comparisons: " << count << endl;
+
+    cout << "\nRecursive Binary Search\n";
+
+    count = 0;
+    result = recursiveSearch(a, 0, 8, 23, count);
+    cout << "23 found at index: " << result << endl;
+    cout << "Comparisons: " << count << endl;
+
+    count = 0;
+    result = recursiveSearch(a, 0, 8, 40, count);
+    cout << "40 search result: " << result << endl;
+    cout << "Comparisons: " << count << endl;
+
+    return 0;
+}

@@ -1,0 +1,102 @@
+
+#include <iostream>
+using namespace std;
+
+int comparisons = 0;
+
+// Find maximum and minimum
+void findMaxMin(int a[], int low, int high,
+                int &min, int &max)
+{
+    int min1, max1, min2, max2;
+
+    // Only one element
+    if (low == high)
+    {
+        min = max = a[low];
+    }
+
+    // Two elements
+    else if (high == low + 1)
+    {
+        comparisons++;
+
+        if (a[low] > a[high])
+        {
+            max = a[low];
+            min = a[high];
+        }
+        else
+        {
+            max = a[high];
+            min = a[low];
+        }
+    }
+
+    // Divide into two parts
+    else
+    {
+        int mid = (low + high) / 2;
+
+        findMaxMin(a, low, mid, min1, max1);
+
+        findMaxMin(a, mid + 1, high, min2, max2);
+
+        // Find maximum
+        comparisons++;
+
+        if (max1 > max2)
+            max = max1;
+        else
+            max = max2;
+
+        // Find minimum
+        comparisons++;
+
+        if (min1 < min2)
+            min = min1;
+        else
+            min = min2;
+    }
+}
+
+int main()
+{
+    int a[7] = {70, 250, 50, 80, 140, 12, 14};
+
+    int min, max;
+
+    cout << "Original Array: ";
+
+    for (int i = 0; i < 7; i++)
+        cout << a[i] << " ";
+
+    findMaxMin(a, 0, 6, min, max);
+
+    cout << "\n\nMaximum = " << max;
+    cout << "\nMinimum = " << min;
+
+    cout << "\nTotal Comparisons = " << comparisons;
+
+    // Simple linear scan
+    int min2 = a[0];
+    int max2 = a[0];
+    int scan = 0;
+
+    for (int i = 1; i < 7; i++)
+    {
+        scan++;
+
+        if (a[i] > max2)
+            max2 = a[i];
+
+        scan++;
+
+        if (a[i] < min2)
+            min2 = a[i];
+    }
+
+    cout << "\n\nSimple Scan Comparisons = " << scan;
+
+    return 0;
+}

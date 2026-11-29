@@ -1,0 +1,51 @@
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // Matrix A
+    int a11 = 1, a12 = 2;
+    int a21 = 3, a22 = 4;
+
+    // Matrix B
+    int b11 = 5, b12 = 6;
+    int b21 = 7, b22 = 8;
+
+    // Seven products of Strassen's algorithm
+    int M1, M2, M3, M4, M5, M6, M7;
+
+    M1 = (a11 + a22) * (b11 + b22);
+    M2 = (a21 + a22) * b11;
+    M3 = a11 * (b12 - b22);
+    M4 = a22 * (b21 - b11);
+    M5 = (a11 + a12) * b22;
+    M6 = (a21 - a11) * (b11 + b12);
+    M7 = (a12 - a22) * (b21 + b22);
+
+    // Calculate result matrix C
+    int c11 = M1 + M4 - M5 + M7;
+    int c12 = M3 + M5;
+    int c21 = M2 + M4;
+    int c22 = M1 - M2 + M3 + M6;
+
+    // Display seven products
+    cout << "Seven Products:" << endl;
+    cout << "M1 = " << M1 << endl;
+    cout << "M2 = " << M2 << endl;
+    cout << "M3 = " << M3 << endl;
+    cout << "M4 = " << M4 << endl;
+    cout << "M5 = " << M5 << endl;
+    cout << "M6 = " << M6 << endl;
+    cout << "M7 = " << M7 << endl;
+
+    // Display result matrix
+    cout << "\nResult Matrix C:" << endl;
+    cout << c11 << "  " << c12 << endl;
+    cout << c21 << "  " << c22 << endl;
+
+    cout << "\nTotal Multiplications = 7";
+    cout << "\nStandard Multiplications = 8";
+
+    return 0;
+}
